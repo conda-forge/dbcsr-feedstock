@@ -15,6 +15,7 @@ fi
 cmake -G Ninja -B build -S . \
   ${CMAKE_ARGS} \
   -DBUILD_SHARED_LIBS=ON \
+  -DBLA_VENDOR=Generic \
   -DCMAKE_INSTALL_LIBDIR=lib \
   -DUSE_MPI=ON \
   -DUSE_MPI_F08=ON \

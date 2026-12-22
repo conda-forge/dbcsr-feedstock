@@ -14,10 +14,14 @@ source:
     sha256: ad936ea6cb2276fbe97463d40b2424f4b0dddd1494f0c85c90657e867db50a65
 
 build:
-  number: 1
+  number: 2
   skip:
     - win
   string: ${{ mpi_prefix }}_h${{ hash }}_${{ build_number }}
+  dynamic_linking:
+    # Fail if a run dependency is not linked, e.g. when CMake picks the
+    # system BLAS (Apple Accelerate) instead of libblas/liblapack
+    overdepending_behavior: error
 
 requirements:
   build:
