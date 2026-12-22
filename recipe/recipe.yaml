@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: dbcsr
-  version: "2.10.0"
+  version: "2.11.1"
   mpi_prefix: "mpi_${{ mpi }}"
 
 package:
@@ -11,10 +11,10 @@ package:
 
 source:
   - url: https://github.com/cp2k/dbcsr/releases/download/v${{ version }}/dbcsr-${{ version }}.tar.gz
-    sha256: 3d897220fbb4498215331efad6905eb7744881b4cf04eb5c5fb4db7c48a56ef9
+    sha256: ad936ea6cb2276fbe97463d40b2424f4b0dddd1494f0c85c90657e867db50a65
 
 build:
-  number: 1
+  number: 0
   skip:
     - win
   string: ${{ mpi_prefix }}_h${{ hash }}_${{ build_number }}
@@ -55,10 +55,10 @@ tests:
       files:
         - include/dbcsr_api.mod
         - include/dbcsr_tensor_api.mod
-        - lib/cmake/dbcsr/DBCSRConfig.cmake
-        - lib/cmake/dbcsr/DBCSRConfigVersion.cmake
-        - lib/cmake/dbcsr/DBCSRTargets.cmake
-        - lib/cmake/dbcsr/DBCSRTargets-release.cmake
+        - lib/cmake/dbcsr/dbcsr-config.cmake
+        - lib/cmake/dbcsr/dbcsr-config-version.cmake
+        - lib/cmake/dbcsr/dbcsr-targets.cmake
+        - lib/cmake/dbcsr/dbcsr-targets-release.cmake
   # Build the upstream examples against the installed package via
   # find_package(DBCSR) and run them on 2 MPI ranks
   - files:
