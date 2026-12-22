@@ -14,7 +14,7 @@ source:
     sha256: ad936ea6cb2276fbe97463d40b2424f4b0dddd1494f0c85c90657e867db50a65
 
 build:
-  number: 0
+  number: 1
   skip:
     - win
   string: ${{ mpi_prefix }}_h${{ hash }}_${{ build_number }}
@@ -26,15 +26,11 @@ requirements:
     - ${{ compiler('cxx') }}
     - ${{ compiler('fortran') }}
     - cmake
-    - make
+    - ninja
     - fypp
     - if: build_platform != host_platform and mpi == "openmpi"
       then: ${{ mpi }}
-    - if: osx
-      then: llvm-openmp
   host:
-    - if: linux
-      then: libgomp
     - if: osx
       then: llvm-openmp
     - libblas
@@ -72,7 +68,8 @@ tests:
         - ${{ compiler('cxx') }}
         - ${{ compiler('fortran') }}
         - cmake
-        - make
+        - ninja
+    # Keep the MPI settings below in sync with recipe/build.sh
     script:
       - export OMP_NUM_THREADS=1
       - export OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
@@ -82,7 +79,7 @@ tests:
       - if: osx
         then: export OMPI_MCA_btl=self,tcp
       - cp -r examples test/
-      - cmake -S test -B build -DCMAKE_PREFIX_PATH=${PREFIX}
+      - cmake -G Ninja -S test -B build -DCMAKE_PREFIX_PATH=${PREFIX}
       - cmake --build build -j2
       - for exe in dbcsr_example_1 dbcsr_example_2 dbcsr_example_3 dbcsr_example_3_cpp; do mpiexec -n 2 ./build/${exe}; done
 
