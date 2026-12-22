@@ -55,10 +55,10 @@ tests:
       files:
         - include/dbcsr_api.mod
         - include/dbcsr_tensor_api.mod
-        - lib/cmake/dbcsr/DBCSRConfig.cmake
-        - lib/cmake/dbcsr/DBCSRConfigVersion.cmake
-        - lib/cmake/dbcsr/DBCSRTargets.cmake
-        - lib/cmake/dbcsr/DBCSRTargets-release.cmake
+        - lib/cmake/dbcsr/dbcsr-config.cmake
+        - lib/cmake/dbcsr/dbcsr-config-version.cmake
+        - lib/cmake/dbcsr/dbcsr-targets.cmake
+        - lib/cmake/dbcsr/dbcsr-targets-release.cmake
   # Build the upstream examples against the installed package via
   # find_package(DBCSR) and run them on 2 MPI ranks
   - files:
